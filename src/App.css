@@ -1,0 +1,170 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import "tailwindcss";
+
+
+
+
+
+
+
+
+
+
+
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: "Poppins, sans";
+  
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #111827;
+}
+
+.btn {
+  background: linear-gradient(#010328) padding-box,
+    linear-gradient(60deg, #00f, #d48632) border-box;
+  color: #e9e9e9;
+  border: 2px solid transparent;
+  border-radius: 5px;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.scroll-container {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.scroll-content {
+  display: inline-flex;
+  animation: scroll 20s linear infinite;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.blink {
+  animation: blink 1.5s infinite;
+}
+
+
+.release-btn {
+  position: relative;
+  border-radius: 0.75rem;
+  color: white;
+  font-weight: 500;
+  transition: transform 0.2s ease;
+  overflow: hidden;
+}
+
+.release-btn:hover {
+  transform: scale(1.05);
+}
+
+.release-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  padding: 2px;
+  background: linear-gradient(
+    90deg,
+    #8b5cf6,
+    #341370,
+    #3b82f6
+  );
+  background-size: 200% 200%;
+  animation: borderMove 4s linear infinite;
+  pointer-events: none;
+}
+
+.release-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  z-index: 1;
+}
+
+/* Border animation */
+@keyframes borderMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+
+.cards-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 150px; /* space between cards */
+  padding: 50px;
+}
+
+.card {
+  width: 150px;
+  height: 100px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  z-index: 1; /* keep cards above the line */
+}
+
+/* connector line */
+.gradient-line {
+  position: absolute;
+  top: 50%; /* vertically center */
+  left: 50px; /* adjust based on padding */
+  right: 50px; /* adjust based on padding */
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(270deg, #ff0080, #7928ca, #0070f3);
+  background-size: 600% 600%;
+  animation: gradientShift 5s ease infinite;
+  z-index: 0; /* behind cards */
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
